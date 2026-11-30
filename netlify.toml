@@ -25,3 +25,16 @@
   for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Short link for posts and talks: retunephysio.com.au/pilot opens the sign-up form on the homepage.
+# Social sites turn "#pilot" into a hashtag, so shared links use /pilot instead (30 Nov 2026).
+# /pilot/thanks/ is a real page and is not affected (it isn't matched by these rules).
+[[redirects]]
+  from = "/pilot"
+  to = "/#pilot"
+  status = 301
+
+[[redirects]]
+  from = "/pilot/"
+  to = "/#pilot"
+  status = 301

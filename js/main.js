@@ -47,6 +47,43 @@
   });
 })();
 
+/* Pilot form: where you live (5 Dec 2026). The pilot is open in Australia, the US and Canada outside Quebec.
+   Quebec (stricter privacy law) and other countries see a friendly "not yet" and the form isn't sent. The reply
+   function also skips them, in case the form is sent without this script. */
+(function () {
+  'use strict';
+  var form = document.querySelector('form[name="pilot"]');
+  if (!form) return;
+  var quebec = document.getElementById('f-quebec');
+  var notYet = document.getElementById('f-not-yet');
+  var btn = form.querySelector('button[type="submit"]');
+  function value(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function blocked() {
+    var c = value('country');
+    return c === 'Somewhere else' || (c === 'Canada' && value('quebec') === 'Yes');
+  }
+  function update() {
+    var canada = value('country') === 'Canada';
+    if (quebec) {
+      quebec.hidden = !canada; quebec.style.display = canada ? '' : 'none';
+      quebec.querySelectorAll('input').forEach(function (i) { i.required = canada; if (!canada) i.checked = false; });
+    }
+    var no = blocked();
+    if (notYet) { notYet.hidden = !no; notYet.style.display = no ? '' : 'none'; }
+    if (btn) btn.style.display = no ? 'none' : '';
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target && (e.target.name === 'country' || e.target.name === 'quebec')) update();
+  });
+  form.addEventListener('submit', function (e) {
+    if (blocked()) { e.preventDefault(); e.stopImmediatePropagation(); update(); }
+  }, true);
+  update();
+})();
+
 /* Pilot form: one tap sends one sign-up. On a slow phone connection the page can take a few seconds
    to move to "thanks", and every extra tap of "Ask to join" sent the form again (doubles and triples
    seen 17-24 Nov 2026). The first valid submit goes through as normal; later taps are ignored.

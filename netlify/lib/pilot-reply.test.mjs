@@ -50,3 +50,13 @@ test("reply key: same address (any case or spacing) on the same day gives one ke
   assert.notEqual(a, replyKey("sam@example.com", new Date("2026-11-25T00:00:00Z")), "a new day can send again");
   assert.notEqual(a, replyKey("other@example.com", day));
 });
+
+test("no reply where the pilot isn't open yet: Quebec and other countries (5 Dec 2026)", () => {
+  const base = { email: "a@example.com", adult: "yes", phone: "Android", "first-name": "A" };
+  assert.equal(pilotReply("pilot", { ...base, country: "Somewhere else" }).skip, "not open where they live");
+  assert.equal(pilotReply("pilot", { ...base, country: "Canada", quebec: "Yes" }).skip, "not open where they live");
+  assert.ok(!pilotReply("pilot", { ...base, country: "Canada", quebec: "No" }).skip);
+  assert.ok(!pilotReply("pilot", { ...base, country: "United States" }).skip);
+  // Older sign-ups (before the question) still get a reply.
+  assert.ok(!pilotReply("pilot", base).skip);
+});

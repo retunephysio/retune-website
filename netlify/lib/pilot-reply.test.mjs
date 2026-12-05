@@ -60,3 +60,9 @@ test("no reply where the pilot isn't open yet: Quebec and other countries (5 Dec
   // Older sign-ups (before the question) still get a reply.
   assert.ok(!pilotReply("pilot", base).skip);
 });
+
+test("Android reply gives the current invite timing", () => {
+  const r = pilotReply("pilot", { email: "a@example.com", adult: "yes", phone: "Android", country: "Australia" });
+  assert.match(r.text, /usually within a day or two/);
+  assert.doesNotMatch(r.text, /next few weeks/);
+});

@@ -1,5 +1,6 @@
 // The two "thanks for signing up" emails for the pilot form, kept apart from the sending code so they can be tested.
 // Wording approved by Adam as Gmail templates 1 (Android) and 2 (iPhone), 13 Nov 2026. No health details, ever.
+// 6 Dec 2026 (Adam): pilot is running, so the Android invite timing is now "usually within a day or two".
 
 import { createHash } from "node:crypto";
 
@@ -56,7 +57,7 @@ export function pilotReply(formName, data) {
               "- Twice during the pilot, the app asks four quick questions about how automatic your exercise feels. You choose whether those answers can be included in combined, de-identified results.",
             ],
             [
-              `What happens next: I'll send you an invite in the next few weeks with a link to install Retune from Google Play. It will go to the Gmail address you gave on the form${playLine}, so please use that account on your phone.`,
+              `What happens next: I'll add you to the pilot and send you a link to install Retune from Google Play, usually within a day or two. It will go to the Gmail address you gave on the form${playLine}, so please use that account on your phone.`,
             ],
             ["Joining is up to you. If you change your mind, just reply and I'll take you off the list."],
             [`How your details are handled: ${PRIVACY}`],

@@ -181,6 +181,7 @@ section{padding-block:72px}
 .signup .tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
 .signup input[type=radio],.signup input[type=checkbox]{width:20px;height:20px;accent-color:var(--sage-ink);margin:0}
 .signup :focus-visible{outline:3px solid var(--sage-ink);outline-offset:2px}
+.signup .not-yet{margin:0;padding:12px 14px;border-radius:12px;background:var(--band);font-weight:500}
 .signup .notice{margin:0;font-size:.85rem;color:var(--muted);opacity:1}
 .signup .btn{min-height:48px;align-self:flex-start}
 #copied{font-size:.85rem;color:var(--sage-ink);min-height:1.2em}

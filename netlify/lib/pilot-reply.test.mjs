@@ -61,6 +61,13 @@ test("no reply where the pilot isn't open yet: Quebec and other countries (5 Dec
   assert.ok(!pilotReply("pilot", base).skip);
 });
 
+test("no reply in Texas; the rest of the US is open (24 Dec 2026)", () => {
+  assert.equal(pilotReply("pilot", { ...base, country: "United States", texas: "Yes" }).skip, "not open where they live");
+  assert.ok(!pilotReply("pilot", { ...base, country: "United States", texas: "No" }).skip);
+  // A leftover answer to the other country's question changes nothing.
+  assert.ok(!pilotReply("pilot", { ...base, country: "Australia", texas: "Yes", quebec: "Yes" }).skip);
+});
+
 test("Android reply gives the current invite timing", () => {
   const r = pilotReply("pilot", { email: "a@example.com", adult: "yes", phone: "Android", country: "Australia" });
   assert.match(r.text, /usually within a day or two/);

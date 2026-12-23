@@ -32,9 +32,14 @@ export function pilotReply(formName, data) {
   const email = clean(d.email, 120).toLowerCase();
   if (!isEmail(email)) return { skip: "no valid email" };
   if (clean(d.adult, 10) !== "yes") return { skip: "18+ not ticked" };
-  // Not open in Quebec or outside Australia, the US and Canada yet (5 Dec 2026). The form's script stops these first.
+  // Not open in Quebec (5 Dec 2026), Texas (24 Dec 2026) or outside Australia, the US and Canada yet. The form's script
+  // stops these first.
   const country = clean(d.country, 30);
-  if (country === "Somewhere else" || (country === "Canada" && clean(d.quebec, 5) === "Yes")) return { skip: "not open where they live" };
+  const closed =
+    country === "Somewhere else" ||
+    (country === "Canada" && clean(d.quebec, 5) === "Yes") ||
+    (country === "United States" && clean(d.texas, 5) === "Yes");
+  if (closed) return { skip: "not open where they live" };
   const phone = clean(d.phone, 20);
   if (phone !== "Android" && phone !== "iPhone") return { skip: "unknown phone" };
 

@@ -47,14 +47,19 @@
   });
 })();
 
-/* Pilot form: where you live (5 Dec 2026). The pilot is open in Australia, the US and Canada outside Quebec.
-   Quebec (stricter privacy law) and other countries see a friendly "not yet" and the form isn't sent. The reply
-   function also skips them, in case the form is sent without this script. */
+/* Pilot form: where you live (5 Dec 2026). The pilot is open in Australia, the US outside Texas and Canada outside
+   Quebec. Quebec (stricter privacy law), Texas (its app store age law, added 24 Dec 2026) and other countries see a
+   friendly "not yet" and the form isn't sent. The reply function also skips them, in case the form is sent without
+   this script. */
 (function () {
   'use strict';
   var form = document.querySelector('form[name="pilot"]');
   if (!form) return;
-  var quebec = document.getElementById('f-quebec');
+  // One extra question for a country with a place the pilot isn't open in: "Yes" means not yet.
+  var places = [
+    { country: 'United States', name: 'texas', box: document.getElementById('f-texas') },
+    { country: 'Canada', name: 'quebec', box: document.getElementById('f-quebec') }
+  ];
   var notYet = document.getElementById('f-not-yet');
   var btn = form.querySelector('button[type="submit"]');
   function value(name) {
@@ -63,20 +68,23 @@
   }
   function blocked() {
     var c = value('country');
-    return c === 'Somewhere else' || (c === 'Canada' && value('quebec') === 'Yes');
+    return c === 'Somewhere else' || places.some(function (p) { return c === p.country && value(p.name) === 'Yes'; });
   }
   function update() {
-    var canada = value('country') === 'Canada';
-    if (quebec) {
-      quebec.hidden = !canada; quebec.style.display = canada ? '' : 'none';
-      quebec.querySelectorAll('input').forEach(function (i) { i.required = canada; if (!canada) i.checked = false; });
-    }
+    var country = value('country');
+    places.forEach(function (p) {
+      if (!p.box) return;
+      var ask = country === p.country;
+      p.box.hidden = !ask; p.box.style.display = ask ? '' : 'none';
+      p.box.querySelectorAll('input').forEach(function (i) { i.required = ask; if (!ask) i.checked = false; });
+    });
     var no = blocked();
     if (notYet) { notYet.hidden = !no; notYet.style.display = no ? '' : 'none'; }
     if (btn) btn.style.display = no ? 'none' : '';
   }
   form.addEventListener('change', function (e) {
-    if (e.target && (e.target.name === 'country' || e.target.name === 'quebec')) update();
+    var n = e.target && e.target.name;
+    if (n === 'country' || places.some(function (p) { return n === p.name; })) update();
   });
   form.addEventListener('submit', function (e) {
     if (blocked()) { e.preventDefault(); e.stopImmediatePropagation(); update(); }

@@ -13,10 +13,8 @@
  *   4. Phone demo (pinned and scrubbed on desktop, plays once on phones)
  *   5. Scroll reveals
  *   6. Timeline draws itself
- *   7. Six-week grid and counters
- *   8. Physio summary assembles
- *   9. Nav state, copy feedback, cue-builder text swap
- *  10. Wiring (gsap.matchMedia)
+ *   7. Nav state, copy feedback, cue-builder text swap
+ *   8. Wiring (gsap.matchMedia)
  */
 (() => {
   'use strict';
@@ -42,28 +40,6 @@
     const list = gsap.utils.toArray(els);
     list.forEach((el) => el.classList.add('is-in'));
     gsap.set(list, { clearProps: 'transform,opacity,willChange' });
-  };
-
-  /**
-   * Count a number up (or down) to the value already written in the element, keeping any prefix or suffix:
-   * "100%", "24 sessions", "2.0". Starts from data-from, or 0. Always finishes on the exact original text.
-   */
-  const countTo = (el, { delay = 0, duration = 1.2, trigger, start = 'top 88%' } = {}) => {
-    const finalText = el.textContent;
-    const m = finalText.match(/^(\D*?)(\d+(?:\.\d+)?)([\s\S]*)$/);
-    if (!m) return;
-    const [, pre, num, post] = m;
-    const decimals = (num.split('.')[1] || '').length;
-    const from = el.dataset.from !== undefined ? parseFloat(el.dataset.from) : 0;
-    const state = { v: from };
-    gsap.to(state, {
-      v: parseFloat(num), duration, delay, ease: 'power2.out',
-      onStart: () => { el.textContent = pre + from.toFixed(decimals) + post; },
-      onUpdate: () => { el.textContent = pre + state.v.toFixed(decimals) + post; },
-      onComplete: () => { el.textContent = finalText; },
-      onInterrupt: () => { el.textContent = finalText; },
-      scrollTrigger: { trigger: trigger || el, start, once: true }
-    });
   };
 
   /* ---------- 2. Wordmark: the three bars start out of line and slide level ---------- */
@@ -103,50 +79,53 @@
     }
   };
 
-  /* ---------- 4. Phone demo: "short version" tapped, it still counts, the week fills in ---------- */
+  /* ---------- 4. Phone demo: "short version" tapped, it still counts, the day fills in ---------- */
   const buildDemo = (vars) => {
+    const phone = $('.hero .phone');
     const card = $('#demo-card');
-    if (!card) return () => {};
+    if (!phone || !card) return () => {};
     const shortBtn = $('.acts .s', card);
-    const acts = $('.acts', card);
-    const doneNote = $('.acts-done', card);
     const fill = $('.circ-fill', card);
     const svg = $('.circ svg', card);
     const tick = $('.circ path', card);
-    const dotFill = $('.hero .dot-fill');
-    const msgA = $('.hero .wk-a');
-    const msgB = $('.hero .wk-b');
+    const dotFill = $('.dot-fill', phone);
     const len = tick.getTotalLength();
+    const pairs = (ctx) => [$$('[data-before]', ctx), $$('[data-after]', ctx)];
+    const [cardBefore, cardAfter] = pairs(card);
+    const [allBefore, allAfter] = pairs(phone);
+    const outside = (el) => !card.contains(el);
+    const topBefore = allBefore.filter(outside);
+    const topAfter = allAfter.filter(outside);
 
     const tl = gsap.timeline({ defaults: { ease: 'power2.out' }, ...vars });
     tl.to(shortBtn, { scale: 0.95, duration: 0.25 })
       .to(shortBtn, { scale: 1, duration: 0.3 })
-      .to(acts, { autoAlpha: 0, y: -6, duration: 0.4 }, '>-0.05')
-      .fromTo(doneNote, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45 }, '<0.1')
+      .to(cardBefore, { autoAlpha: 0, y: -6, duration: 0.4 }, '>-0.05')
+      .fromTo(cardAfter, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45 }, '<0.1')
       .to(fill, { scale: 1, duration: 0.4 }, '<')
       .set(svg, { opacity: 1 }, '<0.15')
       .fromTo(tick, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.4 }, '<')
       .to(dotFill, { scale: 1, duration: 0.45 }, '+=0.15')
-      .to(msgA, { autoAlpha: 0, y: -6, duration: 0.35 }, '+=0.05')
-      .fromTo(msgB, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4 }, '<0.1')
+      .to(topBefore, { autoAlpha: 0, y: -6, duration: 0.35 }, '+=0.05')
+      .fromTo(topAfter, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4 }, '<0.1')
       .to({}, { duration: 0.4 });                                  // a short hold at the end of the pin
 
     /* Colour changes go through classes, so they follow light/dark mode instead of baking in a colour. */
+    const hide = (els, hidden) => els.forEach((el) => el.setAttribute('aria-hidden', String(hidden)));
     const sync = () => {
       const p = tl.progress();
       shortBtn.classList.toggle('is-pressed', p > 0.02 && p < 0.3);
       card.classList.toggle('demo-done', p > 0.32);
-      const swapped = p > 0.8;
-      msgA.setAttribute('aria-hidden', String(swapped));
-      msgB.setAttribute('aria-hidden', String(!swapped));
+      hide(cardBefore, p > 0.4); hide(cardAfter, p <= 0.4);
+      hide(topBefore, p > 0.8); hide(topAfter, p <= 0.8);
     };
     tl.eventCallback('onUpdate', sync);
 
     return () => {                                                 // undo class changes when matchMedia reverts
       shortBtn.classList.remove('is-pressed');
       card.classList.remove('demo-done');
-      msgA.removeAttribute('aria-hidden');
-      msgB.setAttribute('aria-hidden', 'true');
+      allBefore.forEach((el) => el.removeAttribute('aria-hidden'));
+      hide(allAfter, true);
     };
   };
 
@@ -192,14 +171,6 @@
         opacity: 1, y: 0, duration: 0.8, stagger: 0.08, onComplete: () => settle(batch)
       })
     });
-
-    const proofItems = $$('.proof li');
-    if (proofItems.length) {
-      gsap.from(proofItems, {
-        opacity: 0, y: 12, duration: 0.6, stagger: 0.12, delay: 0.25, clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.proof', start: 'top 82%', once: true }
-      });
-    }
   };
 
   /* ---------- 6. Timeline: the line draws down the page; each stage's dot pops in as it arrives ---------- */
@@ -237,40 +208,7 @@
     return () => ScrollTrigger.removeEventListener('refreshInit', setStops);
   };
 
-  /* ---------- 7. Six-week grid and Progress counters ---------- */
-  const evidence = () => {
-    const weeks = $('.weeks');
-    if (weeks) {
-      const done = $$('.wk .c.on', weeks);
-      const missed = $$('.wk .c.miss', weeks);
-      const note = $('.weeks-note', weeks);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: weeks, start: 'top 85%', once: true } });
-      tl.from(done, { scale: 0, duration: 0.35, stagger: 0.035, clearProps: 'transform' })
-        .from(missed, { scale: 0, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '>-0.1')
-        .from(note, { opacity: 0, y: 8, duration: 0.5, clearProps: 'transform,opacity' }, '<');
-    }
-    $$('.proof [data-count]').forEach((el) => countTo(el, { trigger: '.proof', start: 'top 82%', delay: 0.4 }));
-  };
-
-  /* ---------- 8. Physio summary: lines arrive in order, bars rise, numbers count ---------- */
-  const summaryAssemble = () => {
-    const card = $('.summary');
-    if (!card) return;
-    const st = { trigger: card, start: 'top 85%', once: true };
-    gsap.from($$(':scope > *', card), {
-      opacity: 0, y: 10, duration: 0.6, stagger: 0.09, delay: 0.2, clearProps: 'transform,opacity', scrollTrigger: st
-    });
-    const bars = $$('.sess .bars i', card);
-    if (bars.length) {
-      gsap.from(bars, {
-        scaleY: 0, transformOrigin: '50% 100%', duration: 0.7, stagger: 0.08, delay: 0.6,
-        clearProps: 'transform,transformOrigin', scrollTrigger: { ...st }
-      });
-    }
-    $$('[data-count]', card).forEach((el) => countTo(el, { trigger: card, start: 'top 85%', delay: 0.55 }));
-  };
-
-  /* ---------- 9. Small things ---------- */
+  /* ---------- 7. Small things ---------- */
   const navState = () => {
     ['#how', '#physios'].forEach((id) => {
       const link = $(`header.top nav a[href="${id}"]`);
@@ -305,7 +243,7 @@
       .fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, clearProps: 'transform,opacity' });
   };
 
-  /* ---------- 10. Wiring ---------- */
+  /* ---------- 8. Wiring ---------- */
   const mm = gsap.matchMedia();
   const fail = (err) => {
     if (window.console) console.error('Retune motion disabled:', err);   // never leave content hidden
@@ -330,8 +268,6 @@
     heroIntro();
     scrollReveals();
     const stopTimeline = timelineDraw();
-    evidence();
-    summaryAssemble();
     navState();
     const stopCopy = copyFeedback();
     window.RetuneMotion = { swapText };

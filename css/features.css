@@ -1,28 +1,24 @@
-/* Styles for the interactive pieces: phone demo states, cue builder, six-week grid, timeline fill.
+/* Styles for the interactive pieces: phone demo states, cue builder, timeline fill.
    Built only from the existing tokens. Every rule here describes the resting (no-animation) state;
    motion.js only animates between states. */
 
 /* ---- Phone demo ---- */
+/* Before and after sit on top of each other; the page rests on "before". */
+.swap{display:grid}
+.swap > *{grid-area:1/1}
+.swap > [data-after]{visibility:hidden;opacity:0}
+.pcard .swap{align-items:center;min-width:0;flex:1}
 .dot{position:relative}
-.dot-fill{position:absolute;inset:-2px;border-radius:50%;background:var(--on-sage);transform:scale(0)}
-
-.wk-msg{display:grid}
-.wk-msg > span{grid-area:1/1}
-.wk-b{visibility:hidden;opacity:0}
-
+.dot-fill{position:absolute;inset:-1.5px;border-radius:50%;background:var(--on-sage);transform:scale(0)}
 .pcard{transition:border-color .45s var(--ease-out,ease-out)}
 .pcard.demo-done{border-color:var(--line)}
 .pcard .circ{position:relative;display:flex;align-items:center;justify-content:center;color:var(--on-btn)}
-.circ-fill{position:absolute;inset:-2px;border-radius:50%;background:var(--btn);transform:scale(0)}
+.pcard:not(.done) .circ{color:#f7f5f0}
+.circ-fill{position:absolute;inset:-1.5px;border-radius:50%;background:#8a4b30;transform:scale(0)}
 .pcard .circ svg{position:relative}
 .pcard:not(.done) .circ svg{opacity:0}
-
 .pcard .acts .s{display:block;transition:background-color .25s var(--ease-out,ease-out)}
-.pcard .acts .s.is-pressed{background:var(--terra-tint)}
-.acts-stack{display:grid}
-.acts-stack > *{grid-area:1/1}
-.acts-done{visibility:hidden;opacity:0;align-self:center;text-align:center;font-size:.8rem;font-weight:600;
-  border-radius:10px;padding:9px 6px;background:var(--band);color:var(--sage-ink)}
+.pcard .acts .s.is-pressed{background:color-mix(in srgb,var(--terra) 38%,var(--terra-tint))}
 
 /* ---- Cue builder ---- */
 .principles + .cue{margin-top:40px}
@@ -48,17 +44,6 @@
 .chips input:focus-visible + label{outline:3px solid var(--sage-ink);outline-offset:3px}
 .chips label:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.chips input:not(:checked) + label:hover{border-color:var(--sage-ink)}}
-
-/* ---- Six-week grid (Progress card) ---- */
-.weeks{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
-.wk{display:grid;grid-template-columns:2.8em repeat(7,minmax(0,1fr));gap:4px;align-items:center}
-.wk-head span{text-align:center;font-size:.68rem;color:var(--muted)}
-.wk-l{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.weeks .c{display:block;justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--line);transform:scale(.4)}
-.weeks .c.on{background:var(--sage);transform:none}
-.weeks .c.miss{background:transparent;border:1.5px solid var(--sage);transform:none}
-.weeks-note{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.82rem;color:var(--muted)}
-.weeks-note .c{flex:none;width:12px;height:12px}
 
 /* ---- Timeline fill line ---- */
 .timeline{position:relative}

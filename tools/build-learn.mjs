@@ -13,7 +13,7 @@
 //         related [slugs], references [{ text, url }].
 // The byline only says "Reviewed by ..." when reviewedBy and reviewedOn are both set.
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -269,7 +269,13 @@ for (const p of legalPages) {
   const md = readFileSync(join(ROOT, 'content', 'legal', p.file), 'utf8');
   const version = (md.match(/Version (\d{4}-\d{2}-\d{2})/) || [])[1];
   if (!version) throw new Error(`${p.file}: no version line`);
-  legalUpdated = version > legalUpdated ? version : legalUpdated;
+  // The published page can be newer than the .md here (the 26 Nov and 24 Dec 2026 versions were made from the app's own
+  // copy). Never put an older policy back on the site: keep the published page and say so.
+  const out = join(ROOT, p.slug, 'index.html');
+  const live = existsSync(out) ? (readFileSync(out, 'utf8').match(/Version (\d{4}-\d{2}-\d{2})/) || [])[1] : undefined;
+  const newestVersion = live && live > version ? live : version;
+  legalUpdated = newestVersion > legalUpdated ? newestVersion : legalUpdated;
+  if (live && live > version) { console.log(`Kept ${p.slug}/ (published ${live} is newer than content/legal/${p.file}, ${version})`); continue; }
   // Same word rules as the articles, except "guarantee": the terms must name the consumer guarantees (ACL).
   for (const re of [/\bstreaks?\b/i, /\bin a row\b/i, /\bbadges?\b/i, /\bcure[sd]?\b/i, /\bheal(s|ing)?\b/i]) if (re.test(md)) throw new Error(`${p.file}: banned word ${re}`);
   const url = `${SITE}/${p.slug}/`;
@@ -348,8 +354,8 @@ writeFileSync(
   <div class="wrap">
     <header class="art-head"><h1>Thanks, we've got your details.</h1></header>
     <div class="prose">
-      <p>Adam will email you within a few days from hello@retunephysio.com.au with what the pilot involves. Joining is up to you.</p>
-      <p>Places are limited, and the pilot starts on Android phones. If it's full, or you have an iPhone, we'll keep you on the list for the next round.</p>
+      <p>We've just emailed you from hello@retunephysio.com.au with what the pilot involves. If it isn't in your inbox in a few minutes, check your junk folder. Joining is up to you.</p>
+      <p>Places are limited, and the pilot is on Android phones. If it's full, or you have an iPhone, we'll keep you on the list for the next round.</p>
       <p><a href="/">Back to the home page</a> · <a href="/learn/">Read the Learn guides</a></p>
     </div>
   </div>
@@ -358,12 +364,13 @@ writeFileSync(
 ${FOOT}`,
 );
 
-const newest = all.map((a) => a.updated).sort().pop();
+const newest = [...all, ...productPages].map((a) => a.updated).sort().pop();
 const urls = [
   { loc: `${SITE}/`, lastmod: newest },
-  { loc: `${SITE}/learn/`, lastmod: newest },
+  { loc: `${SITE}/learn/`, lastmod: all.map((a) => a.updated).sort().pop() },
   ...productPages.map((p) => ({ loc: `${SITE}/${p.slug}/`, lastmod: p.updated })),
   ...all.map((a) => ({ loc: `${SITE}/learn/${a.slug}/`, lastmod: a.updated })),
+  { loc: `${SITE}/delete-account/`, lastmod: '2026-11-15' },
   { loc: `${SITE}/privacy/`, lastmod: legalUpdated },
   { loc: `${SITE}/terms/`, lastmod: legalUpdated },
 ];

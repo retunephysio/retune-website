@@ -68,26 +68,30 @@
         <p class="fine">Made by a physiotherapist in Sydney. Free while in testing.</p>
       </div>
 
-      <div class="phone" aria-label="Example of the Retune Today screen">
-        <div class="bar"><span class="wordmark" role="img" aria-label="Retune">RETUN<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span>Wednesday 7 Oct</span></div>
+      <div class="phone" role="group" aria-label="Example of the Retune Today screen">
+        <div class="bar"><span class="wordmark" role="img" aria-label="Retune">RETUN<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span>Wed 13 January</span></div>
         <div class="week">
           <div class="dots" aria-hidden="true">
-            <span><i class="dot on"></i>M</span><span><i class="dot on"></i>T</span><span><i class="dot today"><b class="dot-fill"></b></i>W</span><span><i class="dot"></i>T</span><span><i class="dot"></i>F</span><span><i class="dot"></i>S</span><span><i class="dot"></i>S</span>
+            <span><i class="dot on"></i>M</span><span><i class="dot on"></i>T</span><span class="now"><i class="dot today"><b class="dot-fill"></b></i>W</span><span><i class="dot"></i>T</span><span><i class="dot"></i>F</span><span><i class="dot"></i>S</span><span><i class="dot"></i>S</span>
           </div>
-          <p class="wk-msg"><span class="wk-a"><b>2 of 2</b> done this week. Nice work.</span><span class="wk-b" aria-hidden="true"><b>3 of 3</b> done this week. Nice work.</span></p>
+          <p class="swap"><span data-before>2 days done this week. Keep it going.</span><span data-after aria-hidden="true">3 for 3 this week. You're on a roll.</span></p>
         </div>
+        <p class="label swap"><span data-before>Today</span><span data-after aria-hidden="true">Today · all done</span></p>
         <div class="pcard done">
-          <div class="row"><span class="circ" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><div class="a">After breakfast</div><div class="n">20-minute walk</div></div></div>
+          <div class="row"><span class="circ" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><div class="n">Knee exercises</div><div class="st">Done</div></div></div>
+          <div class="felt"><span>Felt good</span><span class="change" aria-hidden="true">Change</span></div>
         </div>
         <div class="pcard" id="demo-card">
-          <div class="row"><span class="circ" aria-hidden="true"><b class="circ-fill"></b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><div class="a">After I get home from work</div><div class="n">Knee program</div></div></div>
-          <ul>
-            <li><b>Step-ups</b> <span class="muted">· 3 × 10</span></li>
-            <li><b>Spanish squat</b> <span class="muted">· 3 × 12</span></li>
-            <li><b>Calf raises</b> <span class="muted">· 3 × 15 · 5 kg</span></li>
-          </ul>
-          <div class="acts-stack"><div class="acts"><span class="d">Done</span><span class="s">Short version: 1 set each</span></div><p class="acts-done" aria-hidden="true">Short version done. It still counts.</p></div>
+          <div class="row"><span class="circ" aria-hidden="true"><b class="circ-fill"></b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div class="swap">
+            <div data-before><div class="a">5:30pm · after I get home from work</div><div class="n">Walk <span class="amt">· 20 min</span></div></div>
+            <div data-after aria-hidden="true"><div class="n">Walk <span class="amt">· 20 min</span></div><div class="st short">Short version done <span>· 10 of 20 min</span></div></div>
+          </div></div>
+          <div class="swap">
+            <div class="acts" data-before><span class="d">Done</span><span class="s">Short version: 10 min</span></div>
+            <div class="acts" data-after aria-hidden="true"><span class="d">How did that feel?</span></div>
+          </div>
         </div>
+        <div class="tabs" aria-hidden="true"><span class="on"><i class="t-today"></i>Today</span><span><i class="t-progress"></i>Progress</span><span><i class="t-plan"></i>Plan</span><span><i class="t-extras"></i>Extras</span><span><i class="t-settings"></i>Settings</span></div>
       </div>
     </div>
   </section>
@@ -113,14 +117,29 @@
     <div class="wrap">
       <div class="head" data-stagger>
         <span class="eyebrow">How it works</span>
-        <h2>Four steps, about a minute to set up.</h2>
+        <h2>Set it up once, then tick it off.</h2>
       </div>
       <div class="steps" data-stagger>
-        <div class="step"><h3>Add your exercises</h3><p>Type in what your physio gave you, as written. Add your own goals too, like a walk or the gym.</p></div>
+        <div class="step"><h3>Add your exercises</h3><p>Type in what your physio gave you, as written. Add a walk, the gym or a habit of your own too.</p></div>
         <div class="step"><h3>Fit them into your day</h3><p>Pick your days and a time, or tie them to something you already do, like your morning coffee.</p></div>
         <div class="step"><h3>Tick them off</h3><p>One tap when you're done. On busy or sore days, the short version still counts.</p></div>
-        <div class="step"><h3>See your weeks add up</h3><p>Track how consistent you've been, with optional pain scores, and share a summary with your physio.</p></div>
+        <div class="step"><h3>See it add up</h3><p>Your week fills in as you go. Add pain scores if you like, and share a one-page summary with your physio.</p></div>
       </div>
+      <div class="screens" tabindex="0" role="region" aria-label="Screens from the app" data-stagger>
+        <figure>
+          <div class="shot"><picture><source srcset="/img/app/add-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app/add.webp" width="620" height="1208" loading="lazy" decoding="async" alt="The add screen, with three choices: scan my exercise sheet, type my exercises, or a walk or my own habit."></picture></div>
+          <figcaption><h3>Add a session your way</h3><p>Type in your exercises, or add a walk or a habit of your own.</p><p><span class="soon">Coming in January</span> Take a photo of your exercise sheet, check what Retune read, then save.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><picture><source srcset="/img/app/short-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app/short.webp" width="620" height="1208" loading="lazy" decoding="async" alt="The Today screen showing the short version of a knee session: one set each of step-ups, wall squats and calf raises."></picture></div>
+          <figcaption><h3>Look at the short version first</h3><p>Tap it to see exactly what you'd do, then choose. Change your mind and go back to the full session.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><picture><source srcset="/img/app/breathing-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app/breathing.webp" width="620" height="1208" loading="lazy" decoding="async" alt="The breathing screen: a flower shape opens under the words Breathe in, breath 1 of 5."></picture></div>
+          <figcaption><h3>Stop for five slow breaths</h3><p>Follow the shape as it opens and closes. It's in the Extras tab, whenever you feel like it.</p></figcaption>
+        </figure>
+      </div>
+      <p class="fine">Screens from the app with made-up data.</p>
     </div>
   </section>
 
@@ -174,29 +193,21 @@
       <div class="stack" data-stagger>
         <span class="eyebrow">Small proof, not big promises</span>
         <h2>You don't have to believe it yet.</h2>
-        <p class="lede">Confidence comes from proof, not pep talks. Retune quietly collects that proof: the sessions you've done, the weeks you did more than you planned, how far you've come since you started. Over time, the evidence does the convincing.</p>
-        <p>And once the habit is automatic, Retune is designed to step back, with fewer reminders and a weekly check-in instead of a daily one. Most apps want you to open them more. We'd rather you didn't need to.</p>
+        <p class="lede">Confidence comes from proof, not pep talks. Retune keeps that proof for you: the sessions you've done, the weeks you showed up, how far you've come since you started. Over time, the evidence does the convincing.</p>
+        <p>It also stays out of your way. Today is one screen: tick off your session and get on with your day. Most apps want you to open them more. We'd rather you were out on that walk.</p>
+        <p><span class="soon">Coming in January</span> Your progress as a tree. Every session you do adds leaves, and a missed day never takes any away.</p>
       </div>
-      <div class="proof" data-reveal aria-label="Example of the Retune Progress screen">
-        <span class="k">Progress</span>
-        <div class="goal"><b>Building towards</b>Long walks with the dog</div>
-        <ul>
-          <li><span><span class="big" data-count>24 sessions</span> since August</span></li>
-          <li><span><span class="big" data-count>3 weeks</span> where you did more than you planned</span></li>
-          <li><span>Most sessions felt <span class="big">good or OK</span></span></li>
-        </ul>
-        <div class="weeks" role="img" aria-label="Example: six weeks of sessions, planned for Monday, Wednesday and Friday. Three weeks had extra sessions. Week 4 had one missed day.">
-          <div class="wk wk-head" aria-hidden="true"><span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            <div class="wk"><span class="wk-l">Wk 1</span><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c"></i><i class="c"></i></div>
-            <div class="wk"><span class="wk-l">Wk 2</span><i class="c on"></i><i class="c on"></i><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c on"></i><i class="c"></i></div>
-            <div class="wk"><span class="wk-l">Wk 3</span><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c"></i><i class="c"></i></div>
-            <div class="wk"><span class="wk-l">Wk 4</span><i class="c on"></i><i class="c"></i><i class="c miss"></i><i class="c"></i><i class="c on"></i><i class="c"></i><i class="c"></i></div>
-            <div class="wk"><span class="wk-l">Wk 5</span><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c on"></i><i class="c on"></i><i class="c"></i><i class="c on"></i></div>
-            <div class="wk"><span class="wk-l">Wk 6</span><i class="c on"></i><i class="c on"></i><i class="c on"></i><i class="c"></i><i class="c on"></i><i class="c on"></i><i class="c on"></i></div>
-          <p class="weeks-note"><i class="c miss" aria-hidden="true"></i> Week 4 had a missed day. Nothing resets.</p>
+      <fieldset class="progress-view" data-reveal>
+        <legend class="vh">Two views of the Progress screen</legend>
+        <input type="radio" name="pview" id="pv-tree" checked><label for="pv-tree">Tree</label>
+        <input type="radio" name="pview" id="pv-weeks"><label for="pv-weeks">Weeks</label>
+        <div class="shot">
+          <label class="hit a" for="pv-tree"></label><label class="hit b" for="pv-weeks"></label>
+          <div class="v-tree"><picture><source srcset="/img/app/tree-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app/tree.webp" width="620" height="1208" loading="lazy" decoding="async" alt="The Progress screen in Tree view: a leafy tree, 97 sessions since 19 October."></picture></div>
+          <div class="v-weeks"><picture><source srcset="/img/app/weeks-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app/weeks.webp" width="620" height="1208" loading="lazy" decoding="async" alt="The Progress screen in Weeks view: a bar for each of the last six weeks, 37 sessions fully done and 4 short-version sessions."></picture></div>
         </div>
-        <p class="fine">Example. No streaks, badges or points.</p>
-      </div>
+        <p class="fine">Made-up data. No streaks, badges or points.</p>
+      </fieldset>
     </div>
   </section>
 
@@ -207,23 +218,16 @@
         <h2>Keep patients connected to the plan you gave them.</h2>
         <p class="lede">Retune doesn't replace you. Your naturally active patients often don't need much help. Retune is for the ones who do: it helps them keep doing what you prescribed, and brings them back to you with something useful when it's time for a review.</p>
         <ul>
-          <li>Patients enter your program as written. Changing a dose asks them to confirm they're going against your plan.</li>
-          <li>Patients can choose to share a one-page summary of what they logged: sessions done, the weekly pattern, pain scores and current exercises.</li>
-          <li>Pain that's higher than usual prompts the patient to check in with their physio.</li>
+          <li>Patients enter your program as written, and Retune never changes the dose. To edit sets or reps, they first tick "I've changed my physio's plan".</li>
+          <li>Patients can choose to share a one-page PDF of what they logged: sessions done each week, pain scores, how sessions felt and their current exercises.</li>
+          <li>A high pain score prompts the patient to check with their physio.</li>
         </ul>
         <p class="fine">Retune is a habit tool for your patients to use themselves. It isn't a clinical monitoring system. Interested in recommending it to a few patients? Get in touch below.</p>
       </div>
-      <div class="summary" data-reveal aria-label="Example physio summary">
-        <div class="h"><span><span class="k">For your physio</span> <span class="muted num">14 Sept – 7 Oct</span></span><span class="wordmark" role="img" aria-label="Retune">RETUN<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
-        <p class="warm"><span data-count>29</span> sessions in 4 weeks. Nice work.</p>
-        <div class="sess">
-          <div class="line"><b>Knee program<span class="tag">Physio</span></b><span class="pct" data-count>100%</span></div>
-          <div class="line"><span class="muted num">10 of 10 done · Mon · Wed · Fri</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-          <div class="line"><span>Pain logged after sessions <b class="num">3 to 4</b><span class="muted">/10</span></span></div>
-          <p class="ex">Step-ups <b>3 × 10</b> · Spanish squat <b>3 × 12</b> · Calf raises <b>3 × 15, 5 kg</b></p>
-        </div>
-        <p class="fine">Example data.</p>
-      </div>
+      <figure class="paper" data-reveal>
+        <a href="/img/app/physio-summary.webp"><img src="/img/app/physio-summary.webp" width="1240" height="1754" loading="lazy" decoding="async" alt="Example one-page summary: goals, adherence of 16 of 18 sessions, pain during sessions about the same, a chart of six weeks, how sessions felt, and the prescribed knee exercises."></a>
+        <figcaption class="fine"><span class="soon">Coming in January</span> The new one-page layout, with made-up data. Tap it to see it full size.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -234,8 +238,8 @@
         <h2>Private by default.</h2>
       </div>
       <div class="privacy-grid" data-stagger>
-        <div><h3>Only what's needed</h3><p>Your email, your plan, what you tick off, how sessions felt, any goals or pain scores you add, and your birth year. Nothing more.</p></div>
-        <div><h3>Yours to control</h3><p>Copy everything Retune holds about you, or delete it all, at any time.</p></div>
+        <div><h3>Only what's needed</h3><p>Your email, your birth year, your plan, what you tick off, how sessions felt, and any goals, notes or pain scores you add. If you scan an exercise sheet (coming in January), AI reads the photo in Australia and we don't keep it.</p></div>
+        <div><h3>Yours to control</h3><p>Download your data or delete your account in Settings, at any time.</p></div>
         <div><h3>Not for sale</h3><p>We don't sell your information or use it for advertising.</p></div>
         <div><h3>Not medical advice</h3><p>Retune helps you stick to a plan. It doesn't diagnose or treat anything, and it doesn't replace your physio.</p></div>
       </div>

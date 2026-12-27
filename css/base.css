@@ -97,6 +97,8 @@ section{padding-block:72px}
 .t-extras{--icon:url(/img/app/tab-extras.png)}
 .t-settings{--icon:url(/img/app/tab-settings.png)}
 
+@media (max-width:360px){.phone .tabs{font-size:.58rem}.phone .tabs i{width:42px}.pcard .acts span{font-size:.72rem;padding-inline:10px}.pcard .a{font-size:.66rem}}
+
 /* Real screens from the app, in a phone-shaped frame. How to remake the pictures: README, "App pictures". */
 .shot{border:1px solid var(--line);border-radius:34px;background:var(--bg);padding:14px 7px 8px;box-shadow:var(--shadow);overflow:hidden}
 .shot img{display:block;width:100%;height:auto;border-radius:0 0 26px 26px}

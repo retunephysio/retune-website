@@ -20,7 +20,7 @@ The website for **retunephysio.com.au**: the home page plus the Learn section.
 ## App pictures
 `img/app/` holds real screens from the app (light, and `-dark` for dark mode), the physio summary page and the tab icons. They are drawn from the app's own code with made-up data (Wed 13 January 2027). Never use a real person's screen. When the app's look changes, remake them, check the hero phone in `index.html` still matches, and update the words next to them.
 
-Anything not yet in the version pilot testers have carries a "Coming in January" tag (`class="soon"`). Take the tags off once 1.0.7 is live on the pilot track: `grep -rn "in January" index.html content/`. Don't claim a feature before people have it.
+Don't claim a feature before pilot testers have it. If the site has to go first, tag it "Coming in ..." with `class="soon"` and take the tag off when it's live. (The January 2027 tags came off on 1 Jan, when app 1.0.7 went live.)
 
 ## How it goes live
 Netlify watches this repository. Every change pushed to `main` is published to retunephysio.com.au automatically.
